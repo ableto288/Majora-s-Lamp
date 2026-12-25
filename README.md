@@ -23,7 +23,7 @@ If Wi-Fi drops for over 1 minute, the AP re-opens and retries connection every 3
 ## Web login
 
 - Default credentials: **admin** / **majora** (change under *Settings -> Web access*; a warning is shown until changed).
-- Cookie sessions last until logout or reboot (up to 4 concurrent sessions). 3 failed attempts lock login for 10 s.
+- Cookie sessions last until logout or reboot (up to 4 concurrent sessions). 3 failed attempts lock login for 10s.
 - HTTP Basic Auth is supported for scripts and Home Assistant `rest_command`:
   ```bash
   curl -u admin:password [http://mascara.local/api/act?a=blink](http://mascara.local/api/act?a=blink)
