@@ -1,29 +1,29 @@
-# Majoras Lamp
+# Mejoras MAS (R1)
 
-Firmware for Majora's Mask with WS2812 LEDs: animated horns, blinking/winking eyes, an OpenBeken-style web UI, and MQTT auto-discovery for Home Assistant.
+Arduino firmware for addressable NeoPixel/WS2812B LEDs driving **horns** and **eyes** with non-blocking `millis()` timing.
 
-## Wiring (Wemos D1 mini)
+## Hardware
 
-| Part | Pin | LEDs |
-|---|---|---|
-| Horns | D5 (GPIO14) | 5 |
-| Eyes | D7 (GPIO13) | 2 (0 = left, 1 = right) |
+| Component | Pin | Notes |
+| :--- | :--- | :--- |
+| Horns LED strip | `10` | 5 LEDs, `NEO_GRB + NEO_KHZ800` |
+| Eyes LED strip | `A3` | 2 LEDs, `NEO_GRB + NEO_KHZ800`, max brightness `40` |
 
-Override pins and counts in `src/Config.h` or via `build_flags` in `platformio.ini` (e.g., `-DEYES_SWAP=1` if left/right eyes are swapped). On **ESP32-C3**, GPIO12-17 are reserved for flash, so that target uses GPIO4 (horns) and GPIO5 (eyes).
+## Dependencies
 
-## First boot
+- `Adafruit_NeoPixel`
+- `Arduino`
 
-1. Flash with PlatformIO (`pio run -t upload`), or upload `firmware/majora_d1_mini_v2.1.0.bin` via OTA if already on v2.
-2. On first boot (or if Wi-Fi is unconfigured), the mask opens AP **Majora's Mask** (password: `majorasmask`) with captive portal; if it does not open automatically, browse to `http://192.168.4.1`.
-3. Enter Wi-Fi (and optional MQTT) settings, save, and reboot.
-4. Access the UI at **http://mascara.local** or the assigned IP.
+## Behavior
 
-If Wi-Fi drops for over 1 minute, the AP re-opens and retries connection every 3 minutes. Firmware 1.x credentials are imported automatically.
+1. **Startup**: Clears both strips, waits 2 s, seeds RNG from `TCNT1`.
+2. **Eyes fade-in**: Ramps green brightness up to `MAX_EYE_BRIGHTNESS` (100 ms step), then enables `opening`.
+3. **Horns rainbow**: Fades HSV brightness up to 255 and cycles hue (20 ms step).
+4. **Eye effects**: After a random 5–15 min delay, picks an effect:
+   - `1` (Blink): Toggles green/off for a random count.
+   - `2` (Fade): Transitions green to red (1.5 s hold at max red), then back to green.
+   - `3` (Spotlight): Placeholder timer branch (no LED output yet).
 
-## Web login
+## Serial Output
 
-- Default credentials: **admin** / **majora** (change under *Settings -> Web access*; a warning is shown until changed).
-- Cookie sessions last until logout or reboot (up to 4 concurrent sessions). 3 failed attempts lock login for 10s.
-- HTTP Basic Auth is supported for scripts and Home Assistant `rest_command`:
-  ```bash
-  curl -u admin:password [http://mascara.local/api/act?a=blink](http://mascara.local/api/act?a=blink)
+- `9600` baud: logs startup brightness steps, `EYES EXIT`, effect triggers, and blink counts.
