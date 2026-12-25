@@ -1,4 +1,4 @@
-# Majoras Lamp(V1)
+# Majoras Lamp (V1)
 
 Arduino firmware for addressable NeoPixel/WS2812B LEDs driving **horns** and **eyes** with non-blocking `millis()` timing.
 
