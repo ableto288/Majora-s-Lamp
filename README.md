@@ -22,7 +22,6 @@ Arduino firmware for addressable NeoPixel/WS2812B LEDs driving **horns** and **e
 4. **Eye effects**: After a random 5–15 min delay, picks an effect:
    - `1` (Blink): Toggles green/off for a random count.
    - `2` (Fade): Transitions green to red (1.5 s hold at max red), then back to green.
-   - `3` (Spotlight): Placeholder timer branch (no LED output yet).
 
 ## Serial Output
 
